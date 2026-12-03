@@ -71,3 +71,5 @@ Bug reports, accessibility improvements, documentation fixes, and focused new ut
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE).
+
+\n## Additional tools in v2\n\n- JWT Decoder (decodes header/payload only; does not verify signatures)\n- Text Diff (line-oriented comparison)\n- Markdown Preview (safe subset; raw HTML escaped)\n- HTML Escape / Unescape\n- Regex Tester\n- Offline app-shell caching through a service worker (after first load on HTTPS/localhost)\n\nThe project now contains 15 utilities.\n

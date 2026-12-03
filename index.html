@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#101827">
   <title>DevKit — Developer Workspace</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css">\n  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <header class="header">
@@ -30,7 +30,7 @@
           <div class="window-top"><i></i><i></i><i></i><span>your-workflow.js</span></div>
           <div class="code-lines"><p><b>01</b> <em>const</em> focus = <strong>"building"</strong>;</p><p><b>02</b> <em>while</em> (ideas.length) {</p><p><b>03</b> &nbsp;&nbsp;ship(ideas.shift());</p><p><b>04</b> }</p><p><b>05</b> <span class="code-comment">// less busywork, more progress</span></p></div>
         </div>
-        <div class="floating-chip chip-top">✳ &nbsp; 10 utilities</div>
+        <div class="floating-chip chip-top">✳ &nbsp; 15 utilities</div>
         <div class="floating-chip chip-bottom">◉ &nbsp; No account needed</div>
       </div>
     </section>
@@ -38,7 +38,7 @@
     <section class="workspace" id="workspace">
       <div class="section-heading">
         <div><div class="eyebrow">YOUR TOOLBOX</div><h2>What are we working on?</h2><p>Choose a utility and get straight to the task.</p></div>
-        <div class="tool-count"><strong id="visibleCount">10</strong><span>TOOLS</span></div>
+        <div class="tool-count"><strong id="visibleCount">15</strong><span>TOOLS</span></div>
       </div>
       <div class="toolbar">
         <label class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools, e.g. JSON, hash, date..." autocomplete="off"><kbd>/</kbd></label>
@@ -137,6 +137,18 @@
               <div class="output-box mono" id="colorRgb">RGB(102, 88, 232)</div>
               <div class="feedback" id="colorStatus" aria-live="polite">Choose a color or enter a HEX value.</div>
             </article>
+
+<article class="tool-card" data-tool="jwt" data-category="data" data-name="jwt decoder json web token">
+<div class="tool-card-top"><span class="tool-symbol">◈</span><span class="category">DATA</span></div><h3>JWT Decoder</h3><p>Decode a token header and payload locally. Signature verification is not performed.</p>
+<textarea id="jwtInput" spellcheck="false" placeholder="Paste a JSON Web Token..."></textarea><div class="button-row"><button class="btn primary" id="jwtDecode">Decode token</button><button class="btn ghost" id="jwtClear">Clear</button></div><div class="output-box mono wrap" id="jwtOutput">Decoded header and payload will appear here.</div><div class="feedback" id="jwtStatus" aria-live="polite">Never paste production secrets into untrusted tools.</div></article>
+<article class="tool-card" data-tool="diff" data-category="text" data-name="text diff compare lines difference">
+<div class="tool-card-top"><span class="tool-symbol">±</span><span class="category">TEXT</span></div><h3>Text Diff</h3><p>Compare two text blocks and highlight added and removed lines.</p><div class="diff-inputs"><textarea id="diffLeft" placeholder="Original text..."></textarea><textarea id="diffRight" placeholder="Updated text..."></textarea></div><div class="button-row"><button class="btn primary" id="diffCompare">Compare</button><button class="btn ghost" id="diffClear">Clear</button></div><div class="diff-output" id="diffOutput">Your comparison will appear here.</div></article>
+<article class="tool-card" data-tool="markdown" data-category="text" data-name="markdown preview live editor">
+<div class="tool-card-top"><span class="tool-symbol">▤</span><span class="category">TEXT</span></div><h3>Markdown Preview</h3><p>Write basic Markdown and preview it safely.</p><textarea id="mdInput" placeholder="# Hello DevKit&#10;&#10;Write **Markdown** here..."></textarea><div class="preview-label">LIVE PREVIEW</div><div class="markdown-preview" id="mdPreview"></div><div class="feedback">Raw HTML is escaped in the preview.</div></article>
+<article class="tool-card" data-tool="html" data-category="web" data-name="html escape unescape entities">
+<div class="tool-card-top"><span class="tool-symbol">&lt;/&gt;</span><span class="category">WEB</span></div><h3>HTML Escape</h3><p>Escape special characters or decode HTML entities.</p><textarea id="htmlInput" placeholder='<div class="example">Hello & welcome</div>'></textarea><div class="button-row"><button class="btn primary" id="htmlEscape">Escape HTML</button><button class="btn subtle" id="htmlUnescape">Unescape</button><button class="btn ghost" id="htmlClear">Clear</button></div><div class="feedback" id="htmlStatus" aria-live="polite"></div></article>
+<article class="tool-card" data-tool="regex" data-category="text" data-name="regex tester regular expression pattern match">
+<div class="tool-card-top"><span class="tool-symbol">.*</span><span class="category">TEXT</span></div><h3>Regex Tester</h3><p>Test a JavaScript regular expression against sample text.</p><input class="text-input mono" id="regexPattern" placeholder="Pattern, e.g. \\b\\w+\\b"><input class="text-input mono" id="regexFlags" value="g" aria-label="Regex flags"><textarea id="regexText" placeholder="Enter test text..."></textarea><div class="button-row"><button class="btn primary" id="regexTest">Test expression</button></div><div class="output-box" id="regexOutput">Matches will appear here.</div><div class="feedback" id="regexStatus" aria-live="polite">Avoid untrusted complex patterns.</div></article>
           </div>
           <div class="no-results" id="noResults" hidden>No tools found. Try another search term or category.</div>
         </section>
@@ -150,6 +162,6 @@
   </main>
 
   <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-icon">D</span><span>devkit<span class="brand-dot">.</span></span></a><span>Open-source utilities for everyday development.</span><div><a href="README.md">Documentation</a><a href="LICENSE">MIT License</a></div></footer>
-  <script src="app.js"></script>
+  <script src="app.js"></script>\n<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>

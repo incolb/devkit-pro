@@ -14,3 +14,4 @@ Do not publish sensitive exploit details in a public issue. Contact the reposito
 - SHA-256 uses `crypto.subtle` and requires a secure context in supported browsers.
 - Clipboard operations are subject to browser permissions.
 - This project is provided as-is and has not undergone a formal security audit.
+\n\n## Additional v2 notes\n- JWT decoding does not verify signatures or claims.\n- Regex patterns can be computationally expensive; avoid untrusted complex patterns.\n- Offline caching stores static application files only, not tool inputs.\n
