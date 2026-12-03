@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevKit is a privacy-first collection of practical browser tools for developers.">
+  <meta name="theme-color" content="#101827">
+  <title>DevKit — Developer Workspace</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="DevKit home"><span class="brand-icon">D</span><span>devkit<span class="brand-dot">.</span></span></a>
+    <nav class="header-nav"><a href="#workspace">Workspace</a><a href="#about">About</a><a href="CONTRIBUTING.md">Contribute</a></nav>
+    <span class="privacy-pill"><span></span> Local processing</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE EVERYDAY DEVELOPER WORKSPACE</div>
+        <h1>Build faster.<br><span>Stay in flow.</span></h1>
+        <p class="hero-text">A focused collection of useful utilities for the small tasks that interrupt big ideas. Free, lightweight, and designed to keep your data on your device.</p>
+        <a class="hero-cta" href="#workspace">Explore the toolkit <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Decorative code illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="code-window">
+          <div class="window-top"><i></i><i></i><i></i><span>your-workflow.js</span></div>
+          <div class="code-lines"><p><b>01</b> <em>const</em> focus = <strong>"building"</strong>;</p><p><b>02</b> <em>while</em> (ideas.length) {</p><p><b>03</b> &nbsp;&nbsp;ship(ideas.shift());</p><p><b>04</b> }</p><p><b>05</b> <span class="code-comment">// less busywork, more progress</span></p></div>
+        </div>
+        <div class="floating-chip chip-top">✳ &nbsp; 10 utilities</div>
+        <div class="floating-chip chip-bottom">◉ &nbsp; No account needed</div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR TOOLBOX</div><h2>What are we working on?</h2><p>Choose a utility and get straight to the task.</p></div>
+        <div class="tool-count"><strong id="visibleCount">10</strong><span>TOOLS</span></div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools, e.g. JSON, hash, date..." autocomplete="off"><kbd>/</kbd></label>
+        <div class="filters" role="group" aria-label="Filter tools">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="data">Data</button>
+          <button class="filter" data-filter="generators">Generators</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="time">Time</button>
+        </div>
+      </div>
+
+      <div class="tool-layout">
+        <aside class="tool-sidebar">
+          <div class="sidebar-label">QUICK ACCESS</div>
+          <button class="side-link active" data-open="json"><span>{ }</span> JSON formatter</button>
+          <button class="side-link" data-open="base64"><span>⇄</span> Base64 converter</button>
+          <button class="side-link" data-open="password"><span>✳</span> Password generator</button>
+          <div class="sidebar-note"><span class="note-icon">⌁</span><strong>Privacy by design</strong><p>Your inputs are processed in this browser. DevKit does not upload or store your content on a server.</p></div>
+        </aside>
+
+        <section class="tool-content">
+          <div class="tool-grid" id="toolGrid">
+            <article class="tool-card selected" data-tool="json" data-category="data" data-name="json formatter validator pretty print minify">
+              <div class="tool-card-top"><span class="tool-symbol">{ }</span><span class="category">DATA</span></div>
+              <h3>JSON Formatter</h3><p>Validate, format, and minify JSON payloads.</p>
+              <textarea id="jsonInput" spellcheck="false" placeholder='{"project":"DevKit","active":true}'></textarea>
+              <div class="button-row"><button class="btn primary" id="jsonFormat">Format JSON</button><button class="btn subtle" id="jsonMinify">Minify</button><button class="btn ghost" id="jsonClear">Clear</button></div>
+              <div class="feedback" id="jsonStatus" aria-live="polite">Paste a JSON value to begin.</div>
+            </article>
+
+            <article class="tool-card" data-tool="base64" data-category="data" data-name="base64 encode decode unicode converter">
+              <div class="tool-card-top"><span class="tool-symbol">⇄</span><span class="category">DATA</span></div>
+              <h3>Base64 Converter</h3><p>Encode or decode text, including Unicode characters.</p>
+              <textarea id="baseInput" spellcheck="false" placeholder="Enter text or Base64..."></textarea>
+              <div class="button-row"><button class="btn primary" id="baseEncode">Encode</button><button class="btn subtle" id="baseDecode">Decode</button><button class="btn ghost" id="baseClear">Clear</button></div>
+              <div class="feedback" id="baseStatus" aria-live="polite">Conversion happens locally.</div>
+            </article>
+
+            <article class="tool-card" data-tool="password" data-category="generators" data-name="password secure random generator">
+              <div class="tool-card-top"><span class="tool-symbol">✳</span><span class="category">GENERATOR</span></div>
+              <h3>Password Generator</h3><p>Create a random password with configurable character sets.</p>
+              <div class="range-line"><label for="passLength">Password length <b id="passLengthValue">20</b></label><input id="passLength" type="range" min="8" max="64" value="20"></div>
+              <div class="option-grid"><label><input id="passUpper" type="checkbox" checked> Uppercase</label><label><input id="passLower" type="checkbox" checked> Lowercase</label><label><input id="passNumbers" type="checkbox" checked> Numbers</label><label><input id="passSymbols" type="checkbox" checked> Symbols</label></div>
+              <div class="output-box mono" id="passOutput">Your generated password appears here.</div>
+              <div class="button-row"><button class="btn primary" id="passGenerate">Generate password</button><button class="btn subtle" id="passCopy">Copy</button></div>
+              <div class="feedback" id="passStatus" aria-live="polite">Uses the browser Web Crypto API.</div>
+            </article>
+
+            <article class="tool-card" data-tool="uuid" data-category="generators" data-name="uuid guid identifier random generator">
+              <div class="tool-card-top"><span class="tool-symbol">◇</span><span class="category">GENERATOR</span></div>
+              <h3>UUID Generator</h3><p>Generate RFC 4122 version 4 identifiers.</p>
+              <div class="output-box mono" id="uuidOutput">Click generate to create a UUID.</div>
+              <div class="button-row"><button class="btn primary" id="uuidGenerate">Generate UUID</button><button class="btn subtle" id="uuidCopy">Copy</button></div>
+              <div class="feedback" id="uuidStatus" aria-live="polite"></div>
+            </article>
+
+            <article class="tool-card" data-tool="timestamp" data-category="time" data-name="unix timestamp date time converter">
+              <div class="tool-card-top"><span class="tool-symbol">◷</span><span class="category">TIME</span></div>
+              <h3>Timestamp Converter</h3><p>Convert Unix seconds into readable local and UTC dates.</p>
+              <label class="field-label" for="timestampInput">Unix timestamp (seconds)</label><input class="text-input mono" id="timestampInput" placeholder="e.g. 1710000000" inputmode="decimal">
+              <div class="button-row"><button class="btn primary" id="timestampConvert">Convert</button><button class="btn subtle" id="timestampNow">Current time</button></div>
+              <div class="output-box" id="timestampOutput">The converted date will appear here.</div>
+              <div class="feedback" id="timestampStatus" aria-live="polite"></div>
+            </article>
+
+            <article class="tool-card" data-tool="text" data-category="data" data-name="text word character line counter">
+              <div class="tool-card-top"><span class="tool-symbol">¶</span><span class="category">DATA</span></div>
+              <h3>Text Counter</h3><p>Count characters, words, lines, and reading time.</p>
+              <textarea id="countInput" placeholder="Type or paste text here..."></textarea>
+              <div class="metric-grid"><div><b id="charCount">0</b><span>Characters</span></div><div><b id="wordCount">0</b><span>Words</span></div><div><b id="lineCount">0</b><span>Lines</span></div><div><b id="readTime">0 min</b><span>Read time</span></div></div>
+            </article>
+
+            <article class="tool-card" data-tool="url" data-category="web" data-name="url encode decode percent encoding">
+              <div class="tool-card-top"><span class="tool-symbol">↗</span><span class="category">WEB</span></div>
+              <h3>URL Encoder</h3><p>Encode or decode URL components safely.</p>
+              <textarea id="urlInput" placeholder="Enter a URL component..."></textarea>
+              <div class="button-row"><button class="btn primary" id="urlEncode">Encode</button><button class="btn subtle" id="urlDecode">Decode</button><button class="btn ghost" id="urlClear">Clear</button></div>
+              <div class="feedback" id="urlStatus" aria-live="polite">Uses encodeURIComponent and decodeURIComponent.</div>
+            </article>
+
+            <article class="tool-card" data-tool="hash" data-category="data" data-name="sha256 hash digest checksum crypto">
+              <div class="tool-card-top"><span class="tool-symbol">#</span><span class="category">DATA</span></div>
+              <h3>SHA-256 Hash</h3><p>Calculate a SHA-256 digest from text using Web Crypto.</p>
+              <textarea id="hashInput" placeholder="Text to hash..."></textarea>
+              <div class="button-row"><button class="btn primary" id="hashGenerate">Generate hash</button><button class="btn subtle" id="hashCopy">Copy</button></div>
+              <div class="output-box mono wrap" id="hashOutput">SHA-256 output will appear here.</div>
+              <div class="feedback" id="hashStatus" aria-live="polite">Requires a secure browser context (HTTPS or localhost).</div>
+            </article>
+
+            <article class="tool-card" data-tool="color" data-category="web" data-name="color hex rgb converter picker">
+              <div class="tool-card-top"><span class="tool-symbol">◉</span><span class="category">WEB</span></div>
+              <h3>Color Converter</h3><p>Pick a color and view its HEX and RGB values.</p>
+              <div class="color-row"><input id="colorPicker" type="color" value="#6658e8" aria-label="Choose a color"><input class="text-input mono" id="colorHex" value="#6658e8" aria-label="HEX color"></div>
+              <div class="color-preview" id="colorPreview"></div>
+              <div class="output-box mono" id="colorRgb">RGB(102, 88, 232)</div>
+              <div class="feedback" id="colorStatus" aria-live="polite">Choose a color or enter a HEX value.</div>
+            </article>
+          </div>
+          <div class="no-results" id="noResults" hidden>No tools found. Try another search term or category.</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div><div class="eyebrow">WHY DEVKIT EXISTS</div><h2>Useful by default.<br><span>Private by design.</span></h2></div>
+      <div class="about-copy"><p>Developer workflows are full of tiny tasks: formatting a payload, converting a timestamp, checking a hash, or generating an identifier. DevKit brings these common utilities together in one clean workspace.</p><p>The project is intentionally lightweight. It has no account system, backend, analytics, or third-party runtime dependencies. Contributions can add tools while keeping the same principles: clarity, accessibility, and local-first processing.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-icon">D</span><span>devkit<span class="brand-dot">.</span></span></a><span>Open-source utilities for everyday development.</span><div><a href="README.md">Documentation</a><a href="LICENSE">MIT License</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
